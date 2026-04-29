@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Follow-Up Reminders{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Follow-Up Reminders</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="muted">⚠️ Overdue</div><div class="num">{{ buckets.overdue|length }}</div></div>
+    <div class="stat"><div class="muted">🕐 Upcoming</div><div class="num">{{ buckets.upcoming|length }}</div></div>
+    <div class="stat"><div class="muted">✅ Completed</div><div class="num">{{ buckets.completed|length }}</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Set a Follow-Up</h2>
+  <form method="post" action="{{ url_for('reminders_set') }}">
+    <label for="name">Client</label>
+    <select id="name" name="name" required>
+      <option value="">— Select a client —</option>
+      {% for c in all_clients %}
+        <option value="{{ c.name }}">
+          {{ c.name }} — {{ c.final_priority or c.apat_priority or 'LOW' }}
+          {% if c.follow_up_date %} — currently due {{ c.follow_up_date }}{% endif %}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="date">Follow-up date</label>
+    <input type="text" id="date" name="date" placeholder="MM/DD/YYYY" required>
+
+    <label for="note">Note (optional)</label>
+    <input type="text" id="note" name="note">
+
+    <p><button class="btn" type="submit">💾 Save</button></p>
+  </form>
+</div>
+
+{% macro reminder_list(label, bucket, show_complete) %}
+  <div class="card">
+    <h2>{{ label }} ({{ bucket|length }})</h2>
+    {% if bucket %}
+      <table>
+        <thead>
+          <tr><th>Client</th><th>Due</th><th>Priority</th><th>Note</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for entry in bucket %}
+            {% set c = entry.client %}
+            {% set pkey = (c.final_priority or c.apat_priority or '')|upper %}
+            <tr>
+              <td><a href="{{ url_for('client_profile', name=c.name) }}">{{ c.name }}</a></td>
+              <td>
+                {{ c.follow_up_date or '—' }}
+                {% if entry.days_delta is not none %}
+                  <div class="muted">
+                    {% if entry.days_delta < 0 %}{{ -entry.days_delta }} day(s) overdue
+                    {% elif entry.days_delta == 0 %}due today
+                    {% else %}in {{ entry.days_delta }} day(s){% endif %}
+                  </div>
+                {% endif %}
+              </td>
+              <td>
+                <span class="priority
+                  {% if 'CRITICAL' in pkey or 'IMMEDIATE' in pkey %}priority-CRITICAL
+                  {% elif 'HIGH' in pkey %}priority-HIGH
+                  {% elif 'MEDIUM' in pkey or 'MODERATE' in pkey %}priority-MEDIUM
+                  {% else %}priority-LOW{% endif %}">
+                  {{ c.final_priority or c.apat_priority or 'LOW' }}
+                </span>
+              </td>
+              <td>{{ c.follow_up_note or '—' }}</td>
+              <td>
+                {% if show_complete %}
+                  <form method="post" action="{{ url_for('reminders_complete', name=c.name) }}" style="display:inline;">
+                    <button class="btn" type="submit">✓ Complete</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{{ url_for('reminders_clear', name=c.name) }}" style="display:inline;">
+                  <button class="btn secondary" type="submit">Clear</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">None.</p>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{{ reminder_list("⚠️ Overdue", buckets.overdue, True) }}
+{{ reminder_list("🕐 Upcoming", buckets.upcoming, True) }}
+{{ reminder_list("✅ Completed", buckets.completed, False) }}
+{% endblock %}

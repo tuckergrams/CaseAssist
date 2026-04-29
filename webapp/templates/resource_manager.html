@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Manage Resources{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Manage Resources</h2>
+  <p class="muted">Add, remove, and browse the resources stored in <code>data/resources.json</code>.</p>
+</div>
+
+<div class="card">
+  <h2>➕ Add a Resource</h2>
+  <form method="post" action="{{ url_for('resource_manager_add') }}">
+    <label for="name">Name *</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      {% for cat in categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}
+    </select>
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" name="phone">
+
+    <label for="website">Website</label>
+    <input type="text" id="website" name="website">
+
+    <label for="address">Address</label>
+    <input type="text" id="address" name="address">
+
+    <label for="zip_code">ZIP code</label>
+    <input type="text" id="zip_code" name="zip_code">
+
+    <label for="eligibility">Eligibility</label>
+    <input type="text" id="eligibility" name="eligibility" placeholder="e.g. Low-income residents">
+
+    <label for="intake_method">Intake method</label>
+    <input type="text" id="intake_method" name="intake_method" placeholder="e.g. Walk-in, Referral">
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="3"></textarea>
+
+    <label for="tags">Tags (comma-separated)</label>
+    <input type="text" id="tags" name="tags"
+           placeholder="e.g. family_friendly, no_id_required, mental_health">
+    <p class="muted">Tags drive the "Find Resources" match scores — keep them short and lowercase.</p>
+
+    <p><button class="btn" type="submit">💾 Add Resource</button></p>
+  </form>
+</div>
+
+{% for category, items in grouped.items() %}
+  <div class="card">
+    <h2>{{ category }} ({{ items|length }})</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Phone</th><th>Address</th><th>Tags</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for r in items %}
+          <tr>
+            <td>
+              <strong>{{ r.name }}</strong>
+              {% if r.website and r.website != 'N/A' %}
+                <div class="muted"><a href="{{ r.website }}" target="_blank" rel="noopener">{{ r.website }}</a></div>
+              {% endif %}
+            </td>
+            <td>{{ r.phone or '—' }}</td>
+            <td>{{ r.address or '—' }}</td>
+            <td>
+              {% for t in r.tags or [] %}
+                <span class="tag">{{ t }}</span>
+              {% endfor %}
+            </td>
+            <td>
+              <a class="btn secondary" href="{{ url_for('resource_edit', name=r.name) }}">Edit</a>
+              <form method="post" action="{{ url_for('resource_manager_remove') }}"
+                    onsubmit="return confirm('Remove {{ r.name }}?');"
+                    style="display:inline;">
+                <input type="hidden" name="name" value="{{ r.name }}">
+                <button class="btn danger" type="submit">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endfor %}
+{% endblock %}

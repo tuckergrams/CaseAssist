@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}New Intake — Step 1{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step active">1. General Info</span>
+  <span class="step">2. APPT</span>
+  <span class="step">3. Assessment</span>
+  <span class="step">4. CMAA</span>
+  <span class="step">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Step 1 — General Information</h2>
+  <p class="muted">Start a new intake. You'll move through 5 steps.</p>
+  <form method="post">
+    <label for="name">Client Full Name *</label>
+    <input id="name" name="name" type="text" required value="{{ client.name or '' }}">
+
+    <label for="age">Age</label>
+    <input id="age" name="age" type="number" min="0" max="120" value="{{ client.age or '' }}">
+
+    <label for="gender">Gender Identity</label>
+    <input id="gender" name="gender" type="text" value="{{ client.gender or '' }}">
+
+    <label for="phone">Phone Number</label>
+    <input id="phone" name="phone" type="text" value="{{ client.phone or '' }}">
+
+    <label for="case_worker">Case Worker Name</label>
+    <input id="case_worker" name="case_worker" type="text" value="{{ client.case_worker or '' }}">
+
+    <label for="agency">Agency</label>
+    <input id="agency" name="agency" type="text" value="{{ client.agency or '' }}">
+
+    <label for="date">Today's Date</label>
+    <input id="date" name="date" type="text" placeholder="MM/DD/YYYY" value="{{ client.date or '' }}">
+
+    <p style="margin-top:1em;">
+      <button class="btn" type="submit">Continue to APPT →</button>
+      <a class="btn secondary" href="{{ url_for('intake_cancel') }}">Cancel</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}New Intake — Pathway{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step done">1. General Info</span>
+  <span class="step done">2. APPT</span>
+  <span class="step active">3. Pathway</span>
+  <span class="step">3b. Assessment</span>
+  <span class="step">4. CMAA</span>
+  <span class="step">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Section III — Recommended Pathway</h2>
+  <p style="background:#eef; padding:.8em 1em; border-radius:4px;">
+    <strong>Suggested: Pathway {{ suggested }}</strong>
+    <span class="muted">({{ reason }})</span>
+  </p>
+
+  <form method="post">
+    {% for val, title, desc in [
+      ('1', 'Pathway 1 — Independent Self-Assessment', 'Client completes PL-APAT on their own'),
+      ('2', 'Pathway 2 — Supported Self-Assessment',   'Client completes PL-APAT with assistance'),
+      ('3', 'Pathway 3 — Interviewer-Administered',    'Case manager completes standard APAT'),
+    ] %}
+      <div class="check-row" style="align-items:flex-start;">
+        <input type="radio" id="pw_{{ val }}" name="pathway" value="{{ val }}"
+               {% if suggested == val %}checked{% endif %}>
+        <label for="pw_{{ val }}">
+          <strong>{{ title }}</strong><br>
+          <span class="muted">{{ desc }}</span>
+        </label>
+      </div>
+    {% endfor %}
+
+    <fieldset style="margin-top:1em;" id="reassess-box">
+      <legend>Section IV — Reassessment (Pathway 3 only)</legend>
+      <div class="check-row">
+        <input type="checkbox" id="reassess_later" name="reassess_later" value="1">
+        <label for="reassess_later">Reassess participation pathway later</label>
+      </div>
+      <label for="reassess_timeframe">Timeframe</label>
+      <select name="reassess_timeframe" id="reassess_timeframe">
+        <option value="1">Same day</option>
+        <option value="2">Within 72 hours</option>
+        <option value="3" selected>At next client contact</option>
+      </select>
+    </fieldset>
+
+    <p>
+      <button class="btn" type="submit">Confirm pathway →</button>
+      <a class="btn secondary" href="{{ url_for('intake_appt') }}">← Back</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

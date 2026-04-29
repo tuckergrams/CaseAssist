@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}New Intake — Worker Notes{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step done">1. General Info</span>
+  <span class="step done">2. APPT</span>
+  <span class="step done">3. Assessment</span>
+  <span class="step done">4. CMAA</span>
+  <span class="step active">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Step 5 — Worker Notes</h2>
+  <p>
+    Final Priority: <strong>{{ client.final_priority }}</strong>
+    — APAT Score: {{ client.apat_score }}/21
+  </p>
+  <form method="post">
+    <label for="worker_notes">Additional observations</label>
+    <textarea id="worker_notes" name="worker_notes" rows="8"
+              placeholder="Anything relevant to the case..."></textarea>
+    <p>
+      <button class="btn" type="submit">💾 Save Intake</button>
+      <a class="btn secondary" href="{{ url_for('intake_cmaa') }}">← Back</a>
+      <a class="btn danger" href="{{ url_for('intake_cancel') }}">Cancel</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

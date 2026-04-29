@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Draft a Case Note{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Draft a Case Note</h2>
+  <p class="muted">Describe the interaction in plain language — the assistant will rewrite it as a formal case note.</p>
+
+  {% if error %}<div class="flash" style="border-left-color:var(--danger); background:#fbe0e0;">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <label for="name">Client (optional)</label>
+    <select id="name" name="name">
+      <option value="">— None —</option>
+      {% for c in all_clients %}
+        <option value="{{ c.name }}"
+          {% if client and client.name == c.name %}selected{% endif %}>
+          {{ c.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="worker">Case worker name</label>
+    <input type="text" id="worker" name="worker" value="{{ form.worker }}">
+
+    <label for="date">Date</label>
+    <input type="text" id="date" name="date" value="{{ form.date }}" placeholder="MM/DD/YYYY">
+
+    <label for="contact_type">Contact type</label>
+    <select id="contact_type" name="contact_type">
+      {% for ct in contact_types %}
+        <option value="{{ ct }}" {% if ct == form.contact_type %}selected{% endif %}>{{ ct }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="description">Describe what happened</label>
+    <textarea id="description" name="description" rows="8"
+              placeholder="Write naturally — as if telling a colleague.">{{ form.description }}</textarea>
+
+    <p><button class="btn" type="submit">✍️ Draft Note</button></p>
+  </form>
+</div>
+
+{% if note %}
+  <div class="card">
+    <h2>Drafted Case Note</h2>
+    <pre class="summary-box">{{ note }}</pre>
+    <form method="post" action="{{ url_for('save_note_txt') }}">
+      <input type="hidden" name="note" value="{{ note }}">
+      <input type="hidden" name="client_name" value="{{ client.name if client else '' }}">
+      <input type="hidden" name="date" value="{{ form.date }}">
+      <button class="btn" type="submit">💾 Download .txt</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

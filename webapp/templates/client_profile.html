@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}{{ client.name }} — Profile{% endblock %}
+{% block body %}
+{% set apat = client.apat_answers or {} %}
+{% set cmaa = client.cmaa or {} %}
+{% set appt = client.appt or {} %}
+{% set pkey = (client.final_priority or client.apat_priority or '')|upper %}
+
+{# ─── Friendly labels for questionnaire keys ─────────────────────── #}
+{% set apat_labels = {
+  'sleeps_outdoors':     'Sleeps outdoors',
+  'sleep_location':      'Sleeping situation',
+  'sleeping_situation':  'Sleeping situation (PL-APAT)',
+  'has_children':        'Has children',
+  'pregnant':            'Pregnant',
+  'senior':              'Senior (50+)',
+  'mental_health':       'Mental health concerns',
+  'substance_use':       'Substance use',
+  'violence':            'Violence / safety concerns',
+  'felt_unsafe':         'Felt unsafe recently',
+  'self_harm_ideation':  'Self-harm ideation',
+  'end_stage_disease':   'End-stage disease',
+  'adl_issues':          'ADL impairment',
+  'adl_difficulty':      'ADL difficulty (PL-APAT)',
+  'criminal_history':    'Criminal history',
+  'juvenile_justice':    'Juvenile justice involvement',
+  'foster_care':         'Foster care history',
+  'avoids_healthcare':   'Avoids healthcare',
+  'high_blood_pressure': 'High blood pressure',
+  'hiv_aids':            'HIV/AIDS',
+  'austin_native':       'Austin native',
+  'gentrification':      'Affected by gentrification',
+  'multi_generational':  'Multi-generational poverty',
+  'no_hs_diploma':       'No HS diploma',
+  'hs_diploma':          'HS diploma (PL-APAT)',
+  'long_term_homeless':  'Long-term homeless',
+  'repeat_homeless':     'Repeat homelessness',
+  'homeless_duration':   'Homeless duration',
+  'homeless_episodes':   'Number of homeless episodes',
+  'additional_notes':    "Client's own words (Q23)",
+} %}
+
+{% macro pretty(value) -%}
+  {%- if value is sameas true -%}Yes
+  {%- elif value is sameas false -%}No
+  {%- elif value in (none, '', []) -%}—
+  {%- elif value is iterable and value is not string -%}{{ value|join(', ') }}
+  {%- else -%}{{ value }}
+  {%- endif -%}
+{%- endmacro %}
+
+<div class="card">
+  <h2>{{ client.name }}</h2>
+  <p>
+    <span class="priority
+      {% if 'CRITICAL' in pkey or 'IMMEDIATE' in pkey %}priority-CRITICAL
+      {% elif 'HIGH' in pkey %}priority-HIGH
+      {% elif 'MEDIUM' in pkey or 'MODERATE' in pkey %}priority-MEDIUM
+      {% else %}priority-LOW{% endif %}">
+      {{ client.final_priority or client.apat_priority or 'LOW' }}
+    </span>
+    — {{ client.assessment_type or 'APAT' }} Score:
+    <strong>{{ client.apat_score }}/21</strong>
+  </p>
+
+  <table>
+    <tr><th>Age</th><td>{{ client.age or '—' }}</td></tr>
+    <tr><th>Gender</th><td>{{ client.gender or '—' }}</td></tr>
+    <tr><th>Phone</th><td>{{ client.phone or '—' }}</td></tr>
+    <tr><th>Case Worker</th><td>{{ client.case_worker or '—' }}</td></tr>
+    <tr><th>Agency</th><td>{{ client.agency or '—' }}</td></tr>
+    <tr><th>Intake Date</th><td>{{ client.date or '—' }}</td></tr>
+  </table>
+
+  <p style="margin-top:1em;">
+    <a class="btn" href="{{ url_for('client_history', name=client.name) }}">📒 History Log</a>
+    <a class="btn secondary" href="{{ url_for('client_edit', name=client.name) }}">✏️ Edit</a>
+    <a class="btn secondary" href="{{ url_for('client_list') }}">← All Clients</a>
+  </p>
+</div>
+
+{# ─── All questionnaire responses (read-only) ────────────────────── #}
+{% if apat %}
+<div class="card">
+  <h2>{{ client.assessment_type or 'APAT' }} — All Responses</h2>
+  <table>
+    <thead>
+      <tr><th style="width:55%;">Question</th><th>Response</th></tr>
+    </thead>
+    <tbody>
+      {% for key, value in apat.items()|sort %}
+        <tr>
+          <th>{{ apat_labels.get(key, key.replace('_', ' ')|title) }}</th>
+          <td>{{ pretty(value) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if appt %}
+<div class="card">
+  <h2>APPT Pathway — All Responses</h2>
+  <p>Pathway selected: <strong>{{ appt.recommended_pathway or '—' }}</strong></p>
+  {% if appt.reassess_later %}
+    <p class="muted">Reassess: {{ appt.reassess_timeframe }}</p>
+  {% endif %}
+  <table>
+    <thead>
+      <tr><th style="width:55%;">Question</th><th>Response</th></tr>
+    </thead>
+    <tbody>
+      {% for key, value in appt.items()|sort %}
+        <tr>
+          <th>{{ key.replace('_', ' ')|title }}</th>
+          <td>{{ pretty(value) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if cmaa %}
+<div class="card">
+  <h2>Case Manager Addendum (CMAA) — All Responses</h2>
+  <table>
+    <thead>
+      <tr><th style="width:55%;">Field</th><th>Response</th></tr>
+    </thead>
+    <tbody>
+      {% for key, value in cmaa.items()|sort %}
+        <tr>
+          <th>{{ key.replace('_', ' ')|title }}</th>
+          <td>{{ pretty(value) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if client.worker_notes %}
+<div class="card">
+  <h2>Worker Notes</h2>
+  <pre class="summary-box">{{ client.worker_notes }}</pre>
+</div>
+{% endif %}
+
+{% if apat.additional_notes %}
+<div class="card">
+  <h2>Client's Own Words (PL-APAT Q23)</h2>
+  <pre class="summary-box">{{ apat.additional_notes }}</pre>
+</div>
+{% endif %}
+{% endblock %}

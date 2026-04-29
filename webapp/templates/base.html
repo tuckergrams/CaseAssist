@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CaseAssist{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --border: #e2e3ec;
+      --text: #1f2330;
+      --muted: #6b7280;
+      --accent: #3b4cca;
+      --accent-hover: #2d3aa8;
+      --danger: #b22b2b;
+      --ok: #177a3f;
+      --warn: #a36b00;
+      --crit: #b22b2b;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui,-apple-system,"Segoe UI",sans-serif;
+           margin:0; background:var(--bg); color:var(--text); }
+    header { background:var(--accent); color:#fff; padding:1em 1.5em; }
+    header h1 { margin:0 0 .4em; font-size:1.2rem; }
+    header nav { display:flex; flex-wrap:wrap; gap:.4em .9em; }
+    header nav a { color:#fff; text-decoration:none; opacity:.9; font-size:.9rem; }
+    header nav a:hover { opacity:1; text-decoration:underline; }
+    header nav a.active { text-decoration:underline; font-weight:600; }
+    main { max-width:960px; margin:2em auto; padding:0 1em; }
+    .card { background:var(--card); border:1px solid var(--border);
+            border-radius:8px; padding:1.5em; margin-bottom:1.5em; }
+    h2 { margin-top:0; }
+    label { display:block; margin:.6em 0 .2em; font-weight:500; }
+    input[type=text], input[type=number], input[type=date], input[type=tel],
+    textarea, select {
+      width:100%; padding:.5em; border:1px solid var(--border);
+      border-radius:4px; font-size:1rem; font-family:inherit;
+    }
+    textarea { min-height:120px; resize:vertical; }
+    fieldset { border:1px solid var(--border); border-radius:6px;
+               padding:1em; margin:1em 0; }
+    legend { font-weight:600; padding:0 .5em; }
+    .check-row { display:flex; align-items:center; gap:.6em; margin:.4em 0; }
+    .check-row input[type=checkbox], .check-row input[type=radio] {
+      width:auto; margin:0; flex-shrink:0;
+    }
+    .check-row label { display:inline; margin:0; font-weight:normal; cursor:pointer; }
+    .btn { display:inline-block; background:var(--accent); color:#fff;
+           border:none; padding:.6em 1.2em; border-radius:4px; cursor:pointer;
+           text-decoration:none; font-size:1rem; font-family:inherit;
+           line-height:1.2; margin-right:.3em; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn.secondary { background:#6b7280; }
+    .btn.secondary:hover { background:#4b5563; }
+    .btn.danger { background:var(--danger); }
+    .flash { background:#e8f0fe; border-left:4px solid var(--accent);
+             padding:.8em 1em; margin-bottom:1em; border-radius:4px;
+             white-space:pre-wrap; }
+    .priority { font-weight:600; padding:.2em .6em; border-radius:4px; }
+    .priority-LOW      { background:#e6f4ea; color:var(--ok); }
+    .priority-MEDIUM   { background:#fff4d6; color:var(--warn); }
+    .priority-HIGH     { background:#fde3cf; color:#a04000; }
+    .priority-CRITICAL { background:#fbe0e0; color:var(--crit); }
+    .priority-IMMEDIATE{ background:#fbe0e0; color:var(--crit); }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:.5em; border-bottom:1px solid var(--border);
+             vertical-align: top; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    pre.summary-box { background:#fafbff; border:1px solid var(--border);
+                      padding:1em; border-radius:6px;
+                      white-space:pre-wrap; font-family:inherit; line-height:1.5; }
+    .stat-row { display:flex; gap:1em; flex-wrap:wrap; }
+    .stat-row .stat { flex:1; min-width:120px; background:#fafbff;
+                      border:1px solid var(--border); border-radius:6px;
+                      padding:.8em; }
+    .stat .num { font-size:1.6rem; font-weight:600; }
+    .wizard-steps { display:flex; gap:.4em; flex-wrap:wrap; margin-bottom:1em; }
+    .wizard-steps .step { padding:.3em .7em; border-radius:20px;
+                          background:#eef; color:#334; font-size:.85rem; }
+    .wizard-steps .step.active { background:var(--accent); color:#fff; }
+    .wizard-steps .step.done { background:#d7e8d9; color:var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CaseAssist</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('intake') }}">New Intake</a>
+      <a href="{{ url_for('client_list') }}">Client Profiles</a>
+      <a href="{{ url_for('client_list') }}?action=history">History Log</a>
+      <a href="{{ url_for('resources') }}">Find Resources</a>
+      <a href="{{ url_for('summarize') }}">Summarize Notes</a>
+      <a href="{{ url_for('legal_guide') }}">Legal Guide</a>
+      <a href="{{ url_for('reminders') }}">Reminders</a>
+      <a href="{{ url_for('triage') }}">Triage</a>
+      <a href="{{ url_for('note_drafter') }}">Draft Note</a>
+      <a href="{{ url_for('referral') }}">Referral</a>
+      <a href="{{ url_for('resource_manager') }}">Manage Resources</a>
+        <a href="{{ url_for('statistics') }}">Statistics</a>
+      <a href="{{ url_for('settings') }}" style="margin-left:auto;">⚙️ Settings</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

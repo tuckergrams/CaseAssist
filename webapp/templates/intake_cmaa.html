@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}New Intake — CMAA{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step done">1. General Info</span>
+  <span class="step done">2. APPT</span>
+  <span class="step done">3. Assessment</span>
+  <span class="step active">4. CMAA</span>
+  <span class="step">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Step 4 — Case Manager Assessment Addendum</h2>
+  <p>
+    Current APAT Score: <strong>{{ client.apat_score }}/21</strong> —
+    Priority: <strong>{{ client.apat_priority }}</strong>
+  </p>
+
+  <form method="post">
+    <fieldset>
+      <legend>Section I — Assessment Reliability</legend>
+
+      <label>1. How accurately does the APAT reflect this client's situation?</label>
+      {% for val, label in confidence_options.items() %}
+        <div class="check-row">
+          <input type="radio" id="dc_{{ val }}" name="data_confidence" value="{{ val }}"
+                 {% if val == '2' %}checked{% endif %}>
+          <label for="dc_{{ val }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+
+      <label>2. Underrepresented needs (check all that apply)</label>
+      {% for val, label in underrep_options.items() %}
+        <div class="check-row">
+          <input type="checkbox" id="un_{{ val }}" name="underrepresented_needs" value="{{ val }}">
+          <label for="un_{{ val }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section II — Dynamic Risk Review</legend>
+      <label>3. Client trajectory over the past 30–60 days</label>
+      {% for val, label in trajectory_options.items() %}
+        <div class="check-row">
+          <input type="radio" id="tr_{{ val }}" name="client_trajectory" value="{{ val }}"
+                 {% if val == '2' %}checked{% endif %}>
+          <label for="tr_{{ val }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+
+      <label>4. Contextual risk flags (check all that apply)</label>
+      {% for val, label in risk_options.items() %}
+        <div class="check-row">
+          <input type="checkbox" id="rf_{{ val }}" name="risk_flags" value="{{ val }}">
+          <label for="rf_{{ val }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section III — Triage Recommendation</legend>
+      <p>Current APAT priority: <strong>{{ client.apat_priority }}</strong></p>
+
+      <div class="check-row">
+        <input type="radio" id="ov_no" name="override_recommended" value="0" checked>
+        <label for="ov_no">No — keep baseline priority</label>
+      </div>
+      <div class="check-row">
+        <input type="radio" id="ov_yes" name="override_recommended" value="1">
+        <label for="ov_yes">Yes — escalate</label>
+      </div>
+
+      <label for="override_priority">Recommended priority (if escalating)</label>
+      <select name="override_priority" id="override_priority">
+        <option value="">—</option>
+        {% for val, label in priority_overrides.items() %}
+          <option value="{{ val }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="justification">Justification (2–3 sentences)</label>
+      <textarea name="justification" id="justification"
+                placeholder="What key factors are not captured in the APAT?"></textarea>
+    </fieldset>
+
+    <p>
+      <button class="btn" type="submit">Continue →</button>
+      <a class="btn secondary" href="{{ url_for('intake_pathway') }}">← Back</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

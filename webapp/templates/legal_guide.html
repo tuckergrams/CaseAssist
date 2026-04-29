@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Legal Quick Guide{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Legal Quick Guide</h2>
+  <p class="muted">
+    Powered by AI — general information only, <strong>not legal advice</strong>.
+    For specific cases, contact Austin Legal Aid at 512-476-7244.
+  </p>
+
+  {% if error %}<div class="flash" style="border-left-color:var(--danger); background:#fbe0e0;">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <fieldset>
+      <legend>Choose a topic</legend>
+      {% for key, label in topics.items() %}
+        <div class="check-row">
+          <input type="radio" id="topic_{{ key }}" name="topic" value="{{ key }}"
+                 {% if question == label %}checked{% endif %}>
+          <label for="topic_{{ key }}">{{ key }}. {{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>…or ask a custom legal question</legend>
+      <label for="custom_question">Your question</label>
+      <textarea id="custom_question" name="custom_question"
+                placeholder="e.g. How long does a landlord have to return a security deposit in Texas?"
+                >{% if question and question not in topics.values() %}{{ question }}{% endif %}</textarea>
+      <p class="muted">If you select a topic above, the custom question is ignored.</p>
+    </fieldset>
+
+    <p><button class="btn" type="submit">Look It Up</button></p>
+  </form>
+</div>
+
+{% if answer %}
+  <div class="card">
+    <h2>{{ question }}</h2>
+    <pre class="summary-box">{{ answer }}</pre>
+    <form method="post" action="{{ url_for('save_legal_txt') }}" style="margin-top:1em;">
+      <input type="hidden" name="question" value="{{ question }}">
+      <input type="hidden" name="answer" value="{{ answer }}">
+      <button class="btn" type="submit">💾 Save as .txt</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}New Intake — Self-Assessment{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step done">1. General Info</span>
+  <span class="step done">2. APPT</span>
+  <span class="step active">3. PL-APAT{% if supported %} (Supported){% endif %}</span>
+  <span class="step">4. CMAA</span>
+  <span class="step">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Self-Assessment Questionnaire{% if supported %} (Supported — Staff Assisted){% endif %}</h2>
+  <p class="muted">
+    You may skip any question by choosing "Prefer not to answer." This will NOT affect your access to services.
+  </p>
+
+  <form method="post">
+
+    {% macro radio_block(name, question, options, note="") %}
+      <div style="margin:.8em 0 1.2em;">
+        <label><strong>{{ question }}</strong></label>
+        {% if note %}<p class="muted">({{ note }})</p>{% endif %}
+        {% for value, labeltext in options %}
+          <div class="check-row">
+            <input type="radio" id="{{ name }}_{{ loop.index }}"
+                   name="{{ name }}" value="{{ value }}"
+                   {% if loop.first %}required{% endif %}>
+            <label for="{{ name }}_{{ loop.index }}">{{ labeltext }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    {% endmacro %}
+
+    <fieldset>
+      <legend>Section 1 — Housing History</legend>
+      {{ radio_block('sleeping_situation',
+          '1. Where do you sleep most often right now?',
+          [('1','Outside (street, tent, car, park, etc.)'),
+           ('2','Shelter'),
+           ('3','Transitional housing'),
+           ('4','Prefer not to answer'),
+           ('5','Other')]) }}
+
+      {{ radio_block('homeless_duration',
+          '2. How long has it been since you had stable housing of your own?',
+          [('1','Less than a year'),
+           ('2','A year or more'),
+           ('3','Prefer not to answer')]) }}
+
+      {{ radio_block('homeless_episodes',
+          '3. In the last 3 years, how many times have you lost housing?',
+          [('1','1–3 times'),
+           ('2','4 or more times'),
+           ('3','Prefer not to answer')]) }}
+
+      {{ radio_block('senior',
+          '4. Are you or anyone in your household age 50 or older?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('has_children',
+          '5. Are children under 18 part of your household?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('pregnant',
+          '6. Is anyone in your household pregnant or breastfeeding?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 2 — Health and Safety</legend>
+      {{ radio_block('avoids_healthcare',
+          '7. When you are sick or need medical help, do you avoid getting help?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('hiv_aids',
+          '8. Do you or anyone in your household live with HIV or AIDS?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('high_blood_pressure',
+          '9. Do you or anyone in your household have high blood pressure?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('end_stage_disease',
+          '10. Do you have a serious illness that makes daily life harder?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')],
+          note='Examples: heart disease, kidney disease, cancer, lung disease') }}
+
+      {{ radio_block('adl_difficulty',
+          '11. Does a health problem make it hard to do everyday things?',
+          [('1','Not hard'),('2','Somewhat hard'),('3','Very hard'),('4','Prefer not to answer')]) }}
+
+      {{ radio_block('felt_unsafe',
+          '12. Have you been hurt, attacked, or felt unsafe while homeless?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('self_harm_ideation',
+          '13. In the past year, have you had thoughts about hurting yourself or someone else, or tried to do so?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')],
+          note='If this raises a concern you want support with, staff can help. Call 988 in a crisis.') }}
+
+      {{ radio_block('mental_health',
+          '14. Do mental health concerns make it hard to keep housing or live on your own?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('substance_use',
+          '15. Has alcohol or drug use ever caused you to lose housing?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 3 — Barriers to Housing</legend>
+      {{ radio_block('hs_diploma',
+          '16. Did you finish high school or a GED?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('foster_care',
+          '17. Were you ever in foster care?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('juvenile_justice',
+          '18. Were you ever in juvenile detention before age 18?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('criminal_history',
+          '19. Has a criminal record made it harder for you to get housing or work?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('multi_generational',
+          '20. Did you grow up living with several generations in one household?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('austin_native',
+          '21. Were you born or raised in Austin?',
+          [('1','Yes'),('2','No'),('3','Prefer not to answer')]) }}
+
+      {{ radio_block('gentrification',
+          '22. Have you lost housing in Austin because the neighborhood changed or became too expensive?',
+          [('1','Yes'),('2','No'),('3','Not sure'),('4','Prefer not to answer')]) }}
+
+      <label for="additional_notes">
+        23. Is there anything important about your situation these questions did not capture?
+      </label>
+      <textarea id="additional_notes" name="additional_notes"
+                placeholder="Optional — in your own words"></textarea>
+    </fieldset>
+
+    <p>
+      <button class="btn" type="submit">Continue to CMAA →</button>
+      <a class="btn secondary" href="{{ url_for('intake_pathway') }}">← Back</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

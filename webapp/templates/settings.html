@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Anthropic Settings</h2>
+  <p class="muted">
+    Values are saved to <code>.env</code> in the project folder. New API calls
+    pick up the change immediately.
+  </p>
+
+  <form method="post">
+    <label for="ANTHROPIC_API_KEY">Anthropic API Key</label>
+    <input type="password" id="ANTHROPIC_API_KEY" name="ANTHROPIC_API_KEY"
+           placeholder="sk-ant-..." autocomplete="off">
+    {% if masked_key %}
+      <p class="muted">Current key: <code>{{ masked_key }}</code>
+        — leave blank to keep, or paste a new one to replace.</p>
+    {% else %}
+      <p class="muted">No key set yet.</p>
+    {% endif %}
+
+    <label for="ANTHROPIC_MODEL">Model</label>
+    <input type="text" id="ANTHROPIC_MODEL" name="ANTHROPIC_MODEL"
+           value="{{ settings.ANTHROPIC_MODEL or default_model }}"
+           placeholder="{{ default_model }}">
+    <p class="muted">Any Anthropic model ID. Default is <code>{{ default_model }}</code>.</p>
+
+    <p><button class="btn" type="submit">💾 Save Settings</button></p>
+  </form>
+
+  <p class="muted" style="margin-top:1em;">
+    🔒 The API key is stored locally in <code>.env</code>. Keep that file out
+    of version control.
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ client.name }}{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Edit Client — {{ client.name }}</h2>
+  <p class="muted">
+    Update general info or worker notes. To change the assessment answers,
+    re-run a new intake.
+  </p>
+
+  <form method="post">
+    <label for="name">Client Full Name *</label>
+    <input id="name" name="name" type="text" required value="{{ client.name or '' }}">
+
+    <label for="age">Age</label>
+    <input id="age" name="age" type="number" min="0" max="120" value="{{ client.age or '' }}">
+
+    <label for="gender">Gender Identity</label>
+    <input id="gender" name="gender" type="text" value="{{ client.gender or '' }}">
+
+    <label for="phone">Phone Number</label>
+    <input id="phone" name="phone" type="text" value="{{ client.phone or '' }}">
+
+    <label for="case_worker">Case Worker Name</label>
+    <input id="case_worker" name="case_worker" type="text" value="{{ client.case_worker or '' }}">
+
+    <label for="agency">Agency</label>
+    <input id="agency" name="agency" type="text" value="{{ client.agency or '' }}">
+
+    <label for="date">Intake Date</label>
+    <input id="date" name="date" type="text" placeholder="MM/DD/YYYY" value="{{ client.date or '' }}">
+
+    <label for="worker_notes">Worker Notes</label>
+    <textarea id="worker_notes" name="worker_notes" rows="6">{{ client.worker_notes or '' }}</textarea>
+
+    <p>
+      <button class="btn" type="submit">💾 Save Changes</button>
+      <a class="btn secondary" href="{{ url_for('client_profile', name=client.name) }}">Cancel</a>
+    </p>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="color:var(--danger);">⚠️ Danger zone</h2>
+  <p class="muted">
+    Deleting a client removes their intake, interaction history, follow-ups and
+    all other records permanently. This cannot be undone.
+  </p>
+  <form method="post"
+        action="{{ url_for('client_delete', name=client.name) }}"
+        onsubmit="return confirm('Delete {{ client.name }} and ALL of their records? This cannot be undone.');">
+    <button class="btn danger" type="submit">🗑️ Delete Client</button>
+  </form>
+</div>
+{% endblock %}

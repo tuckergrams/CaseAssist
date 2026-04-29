@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ feature }}{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>{{ feature }}</h2>
+  <p class="muted">🚧 Coming in a later pass. The nav link works — the page is on its way.</p>
+  <a class="btn" href="{{ url_for('index') }}">← Back to Home</a>
+</div>
+{% endblock %}

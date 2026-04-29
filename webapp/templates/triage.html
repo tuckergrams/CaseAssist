@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Urgency Triage{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Urgency Triage</h2>
+  <p class="muted">Pick a client and let the assistant flag anything that needs action in the next 24–48 hours.</p>
+
+  {% if error %}<div class="flash" style="border-left-color:var(--danger); background:#fbe0e0;">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <label for="name">Client</label>
+    <select id="name" name="name">
+      <option value="">— Select a client —</option>
+      {% for c in all_clients %}
+        <option value="{{ c.name }}"
+          {% if client and client.name == c.name %}selected{% endif %}>
+          {{ c.name }} ({{ c.apat_score }}/21)
+        </option>
+      {% endfor %}
+    </select>
+    <p><button class="btn" type="submit">⚠️ Run Triage</button></p>
+  </form>
+</div>
+
+{% if report and client %}
+  <div class="card">
+    <h2>Triage Report — {{ client.name }}</h2>
+    <pre class="summary-box">{{ report }}</pre>
+    <form method="post" action="{{ url_for('save_triage_txt', name=client.name) }}">
+      <input type="hidden" name="report" value="{{ report }}">
+      <button class="btn" type="submit">💾 Download .txt</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,253 @@
+[
+    {
+        "name": "Central Texas Food Bank",
+        "category": "Food",
+        "zip_code": "78701",
+        "eligibility": "Low-income households",
+        "intake_method": "Walk-in / Online",
+        "phone": "512-282-2111",
+        "address": "6500 Metropolis Dr, Austin, TX",
+        "website": "https://www.centraltexasfoodbank.org",
+        "notes": "",
+        "tags": [
+            "food",
+            "accessible",
+            "low_barrier"
+        ]
+    },
+    {
+        "name": "Caritas of Austin",
+        "category": "Housing",
+        "zip_code": "78701",
+        "eligibility": "Individuals experiencing homelessness",
+        "intake_method": "Coordinated Entry",
+        "phone": "512-479-4610",
+        "address": "611 Neches St, Austin, TX",
+        "website": "https://caritasofaustin.org",
+        "notes": "",
+        "tags": [
+            "permanent_supportive_housing",
+            "food",
+            "chronic_homeless",
+            "reentry",
+            "job_training",
+            "case_management"
+        ]
+    },
+    {
+        "name": "Foundation Communities",
+        "category": "Housing",
+        "zip_code": "78701",
+        "eligibility": "Low-income residents",
+        "intake_method": "Application + Waitlist",
+        "phone": "512-610-4010",
+        "address": "3000 S IH 35, Austin, TX",
+        "website": "https://foundcom.org",
+        "notes": "",
+        "tags": [
+            "permanent_supportive_housing",
+            "education"
+        ]
+    },
+    {
+        "name": "Goodwill Central Texas",
+        "category": "Goods",
+        "zip_code": "78701",
+        "eligibility": "Open to all",
+        "intake_method": "Walk-in",
+        "phone": "512-637-7100",
+        "address": "1015 Norwood Park Blvd, Austin, TX",
+        "website": "https://goodwillcentraltexas.org",
+        "notes": "",
+        "tags": [
+            "job_training"
+        ]
+    },
+    {
+        "name": "Capital Metro",
+        "category": "Transit",
+        "zip_code": 78701,
+        "eligibility": "General public",
+        "intake_method": "Online / Pass purchase",
+        "phone": "512-474-1200",
+        "address": "2910 E 5th St, Austin, TX",
+        "website": "https://capmetro.org"
+    },
+    {
+        "name": "CommUnityCare",
+        "category": "Health",
+        "zip_code": "78701",
+        "eligibility": "Low-income / uninsured",
+        "intake_method": "Appointment",
+        "phone": "512-978-9015",
+        "address": "2901 Montopolis Dr, Austin, TX",
+        "website": "https://communitycaretx.org",
+        "notes": "",
+        "tags": [
+            "medical",
+            "childcare",
+            "prenatal_care",
+            "accessible"
+        ]
+    },
+    {
+        "name": "Travis County HHS",
+        "category": "Money",
+        "zip_code": "78701",
+        "eligibility": "Income-based eligibility",
+        "intake_method": "Application",
+        "phone": "512-854-4100",
+        "address": "100 N IH 35, Austin, TX",
+        "website": "https://traviscountytx.gov",
+        "notes": "",
+        "tags": [
+            "case_management"
+        ]
+    },
+    {
+        "name": "Any Baby Can",
+        "category": "Care",
+        "zip_code": "78701",
+        "eligibility": "Families with children",
+        "intake_method": "Referral / Application",
+        "phone": "512-454-3743",
+        "address": "6207 Sheridan Ave, Austin, TX",
+        "website": "https://anybabycan.org",
+        "notes": "",
+        "tags": [
+            "childcare",
+            "family_friendly"
+        ]
+    },
+    {
+        "name": "Austin Community College",
+        "category": "Education",
+        "zip_code": "78701",
+        "eligibility": "Open enrollment",
+        "intake_method": "Application",
+        "phone": "512-223-7000",
+        "address": "5930 Middle Fiskville Rd, Austin, TX",
+        "website": "https://austincc.edu",
+        "notes": "",
+        "tags": [
+            "education",
+            "ged",
+            "job_training"
+        ]
+    },
+    {
+        "name": "Workforce Solutions Capital Area",
+        "category": "Work",
+        "zip_code": "78701",
+        "eligibility": "Job seekers",
+        "intake_method": "Walk-in / Online",
+        "phone": "512-485-3792",
+        "address": "9001 N IH 35, Austin, TX",
+        "website": "https://wfscapitalarea.com",
+        "notes": "",
+        "tags": [
+            "job_training"
+        ]
+    },
+    {
+        "name": "Texas RioGrande Legal Aid",
+        "category": "Legal",
+        "zip_code": "78701",
+        "eligibility": "Low-income individuals",
+        "intake_method": "Application",
+        "phone": "888-988-9996",
+        "address": "4920 N IH 35, Austin, TX",
+        "website": "https://trla.org",
+        "notes": "",
+        "tags": [
+            "legal"
+        ]
+    },
+    {
+        "name": "Volunteer Legal Services",
+        "category": "Legal",
+        "zip_code": "78701",
+        "eligibility": "Low-income individuals",
+        "intake_method": "Clinic / Appointment",
+        "phone": "512-476-5550",
+        "address": "4433 Frontier Trail, Austin, TX",
+        "website": "https://vlsoct.org",
+        "notes": "",
+        "tags": [
+            "legal"
+        ]
+    },
+    {
+        "name": "El Buen Samaritano",
+        "category": "Food/Health",
+        "zip_code": "78701",
+        "eligibility": "Low-income families",
+        "intake_method": "Walk-in",
+        "phone": "512-439-0700",
+        "address": "7000 Woodhue Dr, Austin, TX",
+        "website": "https://elbuen.org",
+        "notes": "",
+        "tags": [
+            "low_barrier",
+            "family_friendly",
+            "food",
+            "job_training",
+            "education"
+        ]
+    },
+    {
+        "name": "Lifeworks",
+        "category": "Housing/Care",
+        "zip_code": "78701",
+        "eligibility": "Youth and families",
+        "intake_method": "Referral",
+        "phone": "512-735-2400",
+        "address": "835 N Pleasant Valley Rd, Austin, TX",
+        "website": "https://lifeworksaustin.org",
+        "notes": "",
+        "tags": [
+            "education",
+            "job_training",
+            "permanent_supportive_housing",
+            "care_services",
+            "reentry",
+            "youth_services"
+        ]
+    },
+    {
+        "name": "Easterseals Central Texas",
+        "category": "Care",
+        "zip_code": "78701",
+        "eligibility": "Disabilities",
+        "intake_method": "Application",
+        "phone": "512-615-6800",
+        "address": "8505 Cross Park Dr, Austin, TX",
+        "website": "https://eastersealstx.org",
+        "notes": "",
+        "tags": [
+            "childcare",
+            "family_friendly",
+            "reentry",
+            "job_training",
+            "medical",
+            "youth_services"
+        ]
+    },
+    {
+        "name": "ECHO",
+        "category": "Housing",
+        "zip_code": "78701",
+        "eligibility": "Homeless individuals",
+        "intake_method": "Coordinated Entry",
+        "phone": "512-861-8665",
+        "address": "1001 S IH 35, Austin, TX",
+        "website": "https://austinecho.org",
+        "notes": "",
+        "tags": [
+            "case_management",
+            "reentry",
+            "low_barrier",
+            "chronic_homeless"
+        ]
+    }
+]

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Find Resources — CaseAssist{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Find Resources</h2>
+  <p class="muted">Pick a client to see resources matched to their APAT profile.</p>
+  <form method="get">
+    <label for="name">Client</label>
+    <select id="name" name="name" onchange="this.form.submit()">
+      <option value="">— Select a client —</option>
+      {% for c in all_clients %}
+        <option value="{{ c.name }}"
+          {% if client and client.name == c.name %}selected{% endif %}>
+          {{ c.name }} ({{ c.apat_score }}/21 — {{ c.final_priority or c.apat_priority or 'LOW' }})
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+{% if client %}
+  {% set pkey = (client.final_priority or client.apat_priority or '')|upper %}
+  <div class="card">
+    <h2>Matching Resources for {{ client.name }}</h2>
+    <p>
+      <span class="priority
+        {% if 'CRITICAL' in pkey or 'IMMEDIATE' in pkey %}priority-CRITICAL
+        {% elif 'HIGH' in pkey %}priority-HIGH
+        {% elif 'MEDIUM' in pkey or 'MODERATE' in pkey %}priority-MEDIUM
+        {% else %}priority-LOW{% endif %}">
+        {{ client.final_priority or client.apat_priority or 'LOW' }}
+      </span>
+      — APAT Score: <strong>{{ client.apat_score }}/21</strong>
+    </p>
+    <form method="post" action="{{ url_for('save_resources_txt', name=client.name) }}"
+          style="display:inline;">
+      <button class="btn" type="submit">💾 Download list</button>
+    </form>
+    <a class="btn secondary" href="{{ url_for('client_profile', name=client.name) }}">← Profile</a>
+  </div>
+
+  {% if ranked %}
+    <div class="card">
+      <h2>Top Matches</h2>
+      <p class="muted">Ranked across all categories by how well each resource fits this client's needs.</p>
+      {% for r in ranked %}
+        <div style="padding:.6em 0; border-bottom:1px solid var(--border);">
+          <div>
+            <strong>{{ r.name }}</strong>
+            {% if r.category %}
+              <span class="tag" style="background:#f1f5f9;color:#334;">{{ r.category }}</span>
+            {% endif %}
+            {% if r.match_score is defined %}
+              <span class="tag" style="background:#e0e7ff;color:#1e2a78;">match {{ r.match_score }}</span>
+            {% endif %}
+          </div>
+          <div class="muted">
+            {% if r.phone %}📞 {{ r.phone }}{% endif %}
+            {% if r.address %} &nbsp;•&nbsp; 📍 {{ r.address }}{% endif %}
+          </div>
+          {% if r.website and r.website != 'N/A' %}
+            <div>🌐 <a href="{{ r.website }}" target="_blank" rel="noopener">{{ r.website }}</a></div>
+          {% endif %}
+          {% if r.notes %}
+            <div class="muted">{{ r.notes }}</div>
+          {% endif %}
+          {% if r.matched_tags %}
+            <div><span class="muted">Why:</span>
+              {% for t in r.matched_tags %}
+                <span class="tag" style="background:#eef;color:#334;padding:.1em .5em;border-radius:3px;font-size:.8rem;">{{ t }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="card"><p class="muted">No matching resources found.</p></div>
+  {% endif %}
+{% endif %}
+{% endblock %}

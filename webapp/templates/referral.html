@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Generate Referral Letter{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Generate Referral Letter</h2>
+  <p class="muted">Write a formal referral from a case worker to a service provider.</p>
+
+  {% if error %}<div class="flash" style="border-left-color:var(--danger); background:#fbe0e0;">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <label for="client_name">Client</label>
+    <select id="client_name" name="client_name">
+      <option value="">— Select a client —</option>
+      {% for c in all_clients %}
+        <option value="{{ c.name }}" {% if client and client.name == c.name %}selected{% endif %}>
+          {{ c.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="resource_name">Referral destination</label>
+    <select id="resource_name" name="resource_name">
+      <option value="">— Select a resource —</option>
+      {% for r in all_resources %}
+        <option value="{{ r.name }}" {% if resource and resource.name == r.name %}selected{% endif %}>
+          {{ r.category or 'Other' }}: {{ r.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="worker">Case worker name</label>
+    <input type="text" id="worker" name="worker" value="{{ form.worker }}">
+
+    <label for="agency">Agency</label>
+    <input type="text" id="agency" name="agency" value="{{ form.agency }}">
+
+    <label for="worker_phone">Case worker phone</label>
+    <input type="text" id="worker_phone" name="worker_phone" value="{{ form.worker_phone }}">
+
+    <p><button class="btn" type="submit">✉️ Generate Letter</button></p>
+  </form>
+</div>
+
+{% if letter and client and resource %}
+  <div class="card">
+    <h2>Referral Letter — {{ client.name }} → {{ resource.name }}</h2>
+    <pre class="summary-box">{{ letter }}</pre>
+    <form method="post" action="{{ url_for('save_referral_txt') }}">
+      <input type="hidden" name="letter" value="{{ letter }}">
+      <input type="hidden" name="client_name" value="{{ client.name }}">
+      <input type="hidden" name="resource_name" value="{{ resource.name }}">
+      <button class="btn" type="submit">💾 Download .txt</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

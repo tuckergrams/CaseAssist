@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}CaseAssist — Home{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Welcome to CaseAssist</h2>
+  <p class="muted">Decision support for case workers. 📅 {{ today }}</p>
+  <div class="stat-row">
+    <div class="stat"><div class="muted">Clients on file</div><div class="num">{{ total }}</div></div>
+    <div class="stat"><div class="muted">🔴 Critical</div><div class="num">{{ critical }}</div></div>
+    <div class="stat"><div class="muted">🟠 High</div><div class="num">{{ high }}</div></div>
+    <div class="stat"><div class="muted">⚠️ Overdue follow-ups</div><div class="num">{{ overdue }}</div></div>
+    <div class="stat"><div class="muted">🕐 Due this week</div><div class="num">{{ upcoming }}</div></div>
+  </div>
+  <p style="margin-top:1em;">
+    <a class="btn" href="{{ url_for('intake') }}">➕ New Client Intake</a>
+    <a class="btn secondary" href="{{ url_for('client_list') }}">View All Clients</a>
+  </p>
+  {% if overdue %}
+    <p><strong>⚠️ You have {{ overdue }} overdue follow-up(s).</strong>
+    <a href="{{ url_for('reminders') }}">Review now</a>.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Recent Clients</h2>
+  {% if clients %}
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Date</th><th>Worker</th><th>APAT</th><th>Priority</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for c in clients[:8] %}
+          {% set pkey = (c.final_priority or c.apat_priority or '')|upper %}
+          <tr>
+            <td><a href="{{ url_for('client_profile', name=c.name) }}">{{ c.name }}</a></td>
+            <td>{{ c.date or '—' }}</td>
+            <td>{{ c.case_worker or '—' }}</td>
+            <td>{{ c.apat_score }}/21</td>
+            <td>
+              <span class="priority
+                {% if 'CRITICAL' in pkey %}priority-CRITICAL
+                {% elif 'HIGH' in pkey %}priority-HIGH
+                {% elif 'MEDIUM' in pkey %}priority-MEDIUM
+                {% else %}priority-LOW{% endif %}">
+                {{ c.final_priority or c.apat_priority or 'LOW' }}
+              </span>
+            </td>
+            <td><a href="{{ url_for('client_history', name=c.name) }}">History</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No clients yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

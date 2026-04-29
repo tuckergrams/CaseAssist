@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>CaseAssist Statistics</h2>
+  <p class="muted">Generated {{ stats.today.strftime('%A, %B %d %Y') }}</p>
+
+  <div class="stat-row">
+    <div class="stat"><div class="muted">Clients on file</div><div class="num">{{ stats.total }}</div></div>
+    <div class="stat"><div class="muted">Average APAT score</div><div class="num">{{ stats.avg_score }}/21</div></div>
+    <div class="stat"><div class="muted">Standard APAT</div><div class="num">{{ stats.apat_count }}</div></div>
+    <div class="stat"><div class="muted">PL-APAT</div><div class="num">{{ stats.pl_apat_count }}</div></div>
+  </div>
+
+  <form method="post" action="{{ url_for('statistics_save') }}" style="margin-top:1em;">
+    <button class="btn" type="submit">💾 Download report (.txt)</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>🎯 Priority Breakdown</h2>
+  {% set emoji = {'CRITICAL':'🔴','HIGH':'🟠','MEDIUM':'🟡','LOW':'🟢','Unknown':'⚪'} %}
+  <table>
+    <tbody>
+      {% for level, count in stats.priority_counts.items() %}
+        {% if count %}
+          <tr>
+            <td style="width:30%;">{{ emoji[level] }} {{ level }}</td>
+            <td>
+              <span style="display:inline-block; background:var(--accent);
+                           height:.9em; width:{{ (count * 18)|round|int }}px;
+                           max-width:400px; border-radius:3px; vertical-align:middle;"></span>
+              &nbsp;{{ count }}
+            </td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>📅 Follow-Up Status</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="muted">⚠️ Overdue</div><div class="num">{{ stats.overdue }}</div></div>
+    <div class="stat"><div class="muted">🕐 Upcoming</div><div class="num">{{ stats.upcoming }}</div></div>
+    <div class="stat"><div class="muted">✅ Completed</div><div class="num">{{ stats.complete }}</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>⚑ Most Common Barriers</h2>
+  {% if stats.sorted_barriers %}
+    <table>
+      <tbody>
+        {% for label, count in stats.sorted_barriers %}
+          {% if count %}
+            <tr>
+              <td style="width:30%;">{{ label }}</td>
+              <td>
+                <span style="display:inline-block; background:#a04000;
+                             height:.9em; width:{{ (count * 18)|round|int }}px;
+                             max-width:400px; border-radius:3px; vertical-align:middle;"></span>
+                &nbsp;{{ count }}
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No barrier data yet.</p>
+  {% endif %}
+</div>
+
+{% if stats.sorted_trajectories %}
+<div class="card">
+  <h2>📈 Client Trajectories (CMAA)</h2>
+  <table>
+    <tbody>
+      {% for traj, count in stats.sorted_trajectories %}
+        <tr>
+          <td style="width:30%;">{{ traj }}</td>
+          <td>
+            <span style="display:inline-block; background:#177a3f;
+                         height:.9em; width:{{ (count * 18)|round|int }}px;
+                         max-width:400px; border-radius:3px; vertical-align:middle;"></span>
+            &nbsp;{{ count }}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

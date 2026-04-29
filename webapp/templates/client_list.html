@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Client Profiles{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Client Profiles</h2>
+  <p>
+    <a class="btn" href="{{ url_for('client_list') }}">All</a>
+    <a class="btn secondary" href="{{ url_for('client_list', priority='CRITICAL') }}">Critical</a>
+    <a class="btn secondary" href="{{ url_for('client_list', priority='HIGH') }}">High</a>
+    <a class="btn secondary" href="{{ url_for('client_list', priority='MEDIUM') }}">Medium</a>
+    <a class="btn secondary" href="{{ url_for('client_list', priority='LOW') }}">Low</a>
+  </p>
+
+  {% if clients %}
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Date</th><th>Worker</th><th>APAT</th><th>Priority</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for c in clients %}
+          {% set pkey = (c.final_priority or c.apat_priority or '')|upper %}
+          <tr>
+            <td><a href="{{ url_for('client_profile', name=c.name) }}">{{ c.name }}</a></td>
+            <td>{{ c.date or '—' }}</td>
+            <td>{{ c.case_worker or '—' }}</td>
+            <td>{{ c.apat_score }}/21</td>
+            <td>
+              <span class="priority
+                {% if 'CRITICAL' in pkey or 'IMMEDIATE' in pkey %}priority-CRITICAL
+                {% elif 'HIGH' in pkey %}priority-HIGH
+                {% elif 'MEDIUM' in pkey or 'MODERATE' in pkey %}priority-MEDIUM
+                {% else %}priority-LOW{% endif %}">
+                {{ c.final_priority or c.apat_priority or 'LOW' }}
+              </span>
+            </td>
+            <td>
+              <a href="{{ url_for('client_profile', name=c.name) }}">Profile</a>
+              | <a href="{{ url_for('client_history', name=c.name) }}">History</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No clients found.</p>
+  {% endif %}
+</div>
+{% endblock %}

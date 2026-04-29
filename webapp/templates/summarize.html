@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Summarize Case Notes{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Summarize Case Notes</h2>
+  <p class="muted">Optionally attach a client for context, paste in case notes, and generate a structured summary. Review output before adding to an official record.</p>
+
+  {% if error %}<div class="flash" style="border-left-color:var(--danger); background:#fbe0e0;">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <label for="name">Client (optional)</label>
+    <select id="name" name="name">
+      <option value="">— None —</option>
+      {% for c in all_clients %}
+        <option value="{{ c.name }}"
+          {% if client and client.name == c.name %}selected{% endif %}>
+          {{ c.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="notes">Case notes</label>
+    <textarea id="notes" name="notes" rows="10">{{ notes }}</textarea>
+
+    <p><button class="btn" type="submit">🧠 Generate Summary</button></p>
+  </form>
+</div>
+
+{% if summary %}
+  <div class="card">
+    <h2>Generated Summary</h2>
+    <pre class="summary-box">{{ summary }}</pre>
+    <form method="post" action="{{ url_for('save_summary_txt') }}">
+      <input type="hidden" name="summary" value="{{ summary }}">
+      <input type="hidden" name="client_name" value="{{ client.name if client else '' }}">
+      <button class="btn" type="submit">💾 Download .txt</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}New Intake — APAT{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step done">1. General Info</span>
+  <span class="step done">2. APPT</span>
+  <span class="step active">3. APAT (Pathway 3)</span>
+  <span class="step">4. CMAA</span>
+  <span class="step">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Step 3 — Austin Prioritization Assessment Tool (APAT)</h2>
+  <p class="muted">Case manager completes this based on client responses. Each checked item = 1 point.</p>
+
+  <form method="post">
+    <fieldset>
+      <legend>Section 1 — Household &amp; History of Homelessness</legend>
+
+      <label>Q1. Where does the client sleep most frequently?</label>
+      {% for opt in ['Shelters','Transitional Housing','Safe Haven','Outdoors','Other','Refused'] %}
+        <div class="check-row">
+          <input type="radio" id="sl_{{ loop.index }}" name="sleep_location"
+                 value="{{ opt }}" {% if loop.first %}required{% endif %}>
+          <label for="sl_{{ loop.index }}">{{ opt }}</label>
+        </div>
+      {% endfor %}
+
+      {% for key, label in [
+        ('long_term_homeless','Q2. Without stable housing for 1 year or more'),
+        ('repeat_homeless','Q3. Homeless 4+ times in the last 3 years'),
+        ('senior','Q4. Household includes anyone age 50+'),
+        ('has_children','Q5. Household includes children under 18'),
+        ('pregnant','Q6. Anyone pregnant or breastfeeding'),
+      ] %}
+        <div class="check-row">
+          <input type="checkbox" id="{{ key }}" name="{{ key }}">
+          <label for="{{ key }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 2 — Disparate Health Outcomes</legend>
+      {% for key, label in [
+        ('avoids_healthcare','Q7. Avoids getting help when sick'),
+        ('hiv_aids','Q8. Interested in HIV/AIDS-specific housing'),
+        ('high_blood_pressure','Q9. Household member has high blood pressure'),
+        ('end_stage_disease','Q10. Living with progressive end-stage disease'),
+        ('adl_issues','Q11. Severely impaired in daily activities (4/4 ADL)'),
+        ('violence','Q12. Attacked / threatened / harmed self or others last year'),
+        ('mental_health','Q13. Mental-health issue affecting housing or independent living'),
+        ('substance_use','Q14. Substance use caused housing loss'),
+      ] %}
+        <div class="check-row">
+          <input type="checkbox" id="{{ key }}" name="{{ key }}">
+          <label for="{{ key }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 3 — Potential Barriers to Housing</legend>
+      {% for key, label in [
+        ('no_hs_diploma','Q15. Did not complete high school or equivalent'),
+        ('foster_care','Q16. Has been in foster care'),
+        ('juvenile_justice','Q17. Sentenced to a correctional facility before 18'),
+        ('criminal_history','Q18. Denied housing or employment due to criminal background'),
+        ('multi_generational','Q19. Grew up in a multi-generational household'),
+        ('austin_native','Q20. Born or raised in Austin'),
+        ('gentrification','Q21. Lived in a gentrification-affected Austin ZIP code'),
+      ] %}
+        <div class="check-row">
+          <input type="checkbox" id="{{ key }}" name="{{ key }}">
+          <label for="{{ key }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <p>
+      <button class="btn" type="submit">Continue to CMAA →</button>
+      <a class="btn secondary" href="{{ url_for('intake_pathway') }}">← Back</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

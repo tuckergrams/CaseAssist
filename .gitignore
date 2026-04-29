@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+*.iml
+
+# App-generated files
+outputs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

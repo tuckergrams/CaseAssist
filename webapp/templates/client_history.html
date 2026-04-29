@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ client.name }} — History{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Interaction History — {{ client.name }}</h2>
+  <p class="muted">
+    Intake: {{ client.date or '—' }} —
+    Priority: <strong>{{ client.final_priority or client.apat_priority or '—' }}</strong>
+  </p>
+  <a class="btn secondary" href="{{ url_for('client_profile', name=client.name) }}">← Back to Profile</a>
+</div>
+
+<div class="card">
+  <h2>Log a New Interaction</h2>
+  <form method="post">
+    <label for="date">Date of interaction</label>
+    <input type="text" id="date" name="date" placeholder="MM/DD/YYYY">
+
+    <label for="case_worker">Case worker name</label>
+    <input type="text" id="case_worker" name="case_worker" value="{{ client.case_worker or '' }}">
+
+    <label for="contact_type">Type of contact</label>
+    <select name="contact_type" id="contact_type">
+      {% for ct in contact_types %}<option value="{{ ct }}">{{ ct }}</option>{% endfor %}
+    </select>
+
+    <label for="status">Client status</label>
+    <select name="status" id="status">
+      {% for s in status_options %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+    </select>
+
+    <label for="notes">Interaction notes</label>
+    <textarea id="notes" name="notes"></textarea>
+
+    <label for="services">Services provided</label>
+    <textarea id="services" name="services"
+              placeholder="e.g. referral to food bank, ID assistance, shelter placement"></textarea>
+
+    <p><button class="btn" type="submit">💾 Log Interaction</button></p>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Past Interactions ({{ history|length }})</h2>
+  {% if history %}
+    {% for entry in history|reverse %}
+      <div style="padding:.8em 0; border-bottom:1px solid var(--border);">
+        <strong>[{{ loop.revindex }}] {{ entry.date }} — {{ entry.contact_type }}</strong>
+        <div class="muted">Worker: {{ entry.case_worker or '—' }} — Status: {{ entry.status or '—' }} — Logged: {{ entry.logged_at or '—' }}</div>
+        <div><strong>Notes:</strong> {{ entry.notes or '—' }}</div>
+        <div><strong>Services:</strong> {{ entry.services or '—' }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">No interactions logged yet beyond initial intake.</p>
+  {% endif %}
+</div>
+{% endblock %}

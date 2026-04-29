@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}New Intake — APPT{% endblock %}
+{% block body %}
+<div class="wizard-steps">
+  <span class="step done">1. General Info</span>
+  <span class="step active">2. APPT</span>
+  <span class="step">3. Assessment</span>
+  <span class="step">4. CMAA</span>
+  <span class="step">5. Worker Notes</span>
+</div>
+
+<div class="card">
+  <h2>Step 2 — Assessment Participation Pathway Tool (APPT)</h2>
+  <p class="muted">Complete this screening before the vulnerability assessment. Based on your answers we'll suggest which APAT pathway to use.</p>
+
+  <form method="post">
+    <fieldset>
+      <legend>Section I — Observed Engagement</legend>
+      <p class="muted">Based on current interaction, can the client:</p>
+      {% for key, question in engagement_questions.items() %}
+        <div style="margin-bottom:.8em;">
+          <label>{{ question }}</label>
+          {% for value, labeltext in [('yes','Yes'),
+                                      ('with_assistance','With assistance'),
+                                      ('no','No / Unclear')] %}
+            <div class="check-row">
+              <input type="radio" id="{{ key }}_{{ value }}"
+                     name="{{ key }}" value="{{ value }}"
+                     {% if appt.get(key) == value %}checked{% endif %}
+                     {% if loop.first and not appt.get(key) %}checked{% endif %}>
+              <label for="{{ key }}_{{ value }}">{{ labeltext }}</label>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Section II — Immediate Conditions</legend>
+      <p class="muted">Check any conditions affecting participation today.</p>
+      {% for key, label in conditions.items() %}
+        <div class="check-row">
+          <input type="checkbox" id="{{ key }}" name="{{ key }}"
+                 {% if appt.get(key) %}checked{% endif %}>
+          <label for="{{ key }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <p>
+      <button class="btn" type="submit">Continue →</button>
+      <a class="btn secondary" href="{{ url_for('intake') }}">← Back</a>
+    </p>
+  </form>
+</div>
+{% endblock %}
